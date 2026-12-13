@@ -1,0 +1,4 @@
+/* Chinese font fallback without external network dependencies. */
+body,button,input,select,textarea {font-family: Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;}
+button {overflow-wrap:anywhere;}
+@media(max-width:700px){body{overflow-x:auto;} button{white-space:normal;line-height:1.25;}}
