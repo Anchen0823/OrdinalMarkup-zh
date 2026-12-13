@@ -603,10 +603,10 @@ function render() {
     infinityButtonText = beautify(calcTotalOPGain());
     if (
       get("infinityButton").innerHTML !==
-      `Markup to gain ${infinityButtonText} Ordinal Points (I)`
+      (window.OrdinalMarkupZH ? window.OrdinalMarkupZH.translate(`Markup to gain ${infinityButtonText} Ordinal Points (I)`) : `Markup to gain ${infinityButtonText} Ordinal Points (I)`)
     )
       get("infinityButton").innerHTML =
-        `Markup to gain ${infinityButtonText} Ordinal Points (I)`;
+        (window.OrdinalMarkupZH ? window.OrdinalMarkupZH.translate(`Markup to gain ${infinityButtonText} Ordinal Points (I)`) : `Markup to gain ${infinityButtonText} Ordinal Points (I)`);
     if (get("infinityButton2").innerHTML !== `+${infinityButtonText}`)
       get("infinityButton2").innerHTML = `+${infinityButtonText}`;
   } else {
@@ -1520,6 +1520,7 @@ function updateFactors() {
 			factorListCounter + 1
 		} for ${beautify(cost)} OP`}</button></li>`;
     }
+    if (window.OrdinalMarkupZH) factorListHTML = window.OrdinalMarkupZH.localizeHTML(factorListHTML);
     if (get("factorListMain").innerHTML != factorListHTML)
       get("factorListMain").innerHTML = factorListHTML;
   }
